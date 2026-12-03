@@ -223,4 +223,4 @@ def test_p13_12_documentation_validator_fails_closed_on_drift(tmp_path: Path) ->
     (tmp_path / "docs" / "agent-brain.md").write_text("# Corrupted doc\n", encoding="utf-8")
     val = validate_agent_documentation(tmp_path)
     assert val["valid"] is False
-    assert any("docs/agent-brain.md" in str(e) for e in val["errors"])  # type: ignore[union-attr]
+    assert any("docs/agent-brain.md" in str(e) for e in val["errors"])

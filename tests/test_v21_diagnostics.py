@@ -13,7 +13,7 @@ from benchmarks.diagnostics import (
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _minimal_packet(symbols: list[str], routes: list[str] | None = None) -> dict:
+def _minimal_packet(symbols: list[str], routes: list[str] | None = None) -> dict[str, object]:
     return {
         "symbols": [
             {"symbol": s, "file": f"src/{s.lower()}.py", "score": 0.7, "reasons": []}

@@ -538,9 +538,9 @@ def scan_bill_endpoint(vendor: str, total: float):
         assert "database" in pkt_dict
         assert "runtime" in pkt_dict
         assert "reconciliation" in pkt_dict
-        assert int(pkt_dict["selected_tokens"]) <= 4000  # type: ignore[arg-type]
-        assert len(pkt_dict["selected_files"]) <= 15  # type: ignore[arg-type]
-        assert int(pkt_dict["selected_lines"]) <= 500  # type: ignore[arg-type]
+        assert pkt.selected_tokens <= 4000
+        assert len(pkt.selected_files) <= 15
+        assert pkt.selected_lines <= 500
 
 
 # ---------------------------------------------------------------------------

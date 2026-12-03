@@ -638,7 +638,7 @@ def test_42_rule_robustness_validation_all_8_checks_pass() -> None:
     """42. validate_rule_robustness confirms all 8 anti-loop, bypass, and epistemic checks pass."""
     rob = validate_rule_robustness()
     assert rob["all_passed"] is True
-    for check_val in rob["checks"].values():  # type: ignore[union-attr]
+    for check_val in rob["checks"].values():
         assert check_val is True
 
 
@@ -726,7 +726,7 @@ def test_47_antigravity_real_world_auth_trace_test_a_b_c() -> None:
     assert test_c["task_completion"] is True  # type: ignore[index]
     assert test_b["unsupported_claims"] == 0  # type: ignore[index]
     assert test_c["unsupported_claims"] == 0  # type: ignore[index]
-    assert "trace_path_verified" in test_c["verified_entities_found"]  # type: ignore[index, operator]
+    assert "trace_path_verified" in test_c["verified_entities_found"]  # type: ignore[index]
 
 
 def test_48_schema_version_remains_v8() -> None:

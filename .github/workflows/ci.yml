@@ -38,6 +38,8 @@ jobs:
         run: mypy src/ --ignore-missing-imports
       - name: Mypy Typecheck benchmarks/
         run: mypy benchmarks/ --ignore-missing-imports --explicit-package-bases
+      - name: Mypy Typecheck tests/
+        run: mypy tests/ --ignore-missing-imports --allow-untyped-defs --disable-error-code operator --disable-error-code attr-defined --disable-error-code index --disable-error-code arg-type --disable-error-code union-attr --disable-error-code unused-ignore
 
   unit-and-integration-tests:
     name: Full Test Suite (${{ matrix.os }})

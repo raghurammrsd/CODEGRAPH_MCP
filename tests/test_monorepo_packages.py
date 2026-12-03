@@ -351,7 +351,7 @@ def test_09_package_to_package_dependency(company_platform: Path) -> None:
     ws = detect_workspace(company_platform)
     assert len(ws.dependencies) > 0
 
-    deps_by_src = {d.source_name: [] for d in ws.dependencies}
+    deps_by_src: dict[str, list[str]] = {d.source_name: [] for d in ws.dependencies}
     for d in ws.dependencies:
         deps_by_src[d.source_name].append(d.target_name)
 

@@ -73,11 +73,20 @@ When AI coding agents explore multi-file repositories using raw text search (`gr
 
 ### 1. Installation
 
-Install CodeGraph directly from PyPI:
+Install CodeGraph from PyPI, Homebrew, or Docker:
 
 ```bash
+# PyPI (Recommended)
 pip install "codegraph-engine[mcp]"
+
+# Homebrew (macOS / Linux)
+brew install --formula Formula/codegraph.rb
+
+# Docker (Web UI & Server)
+docker compose up -d
 ```
+
+VS Code users can also build/install the official extension from [`vscode-extension/`](vscode-extension/).
 
 Verify your environment:
 

@@ -404,7 +404,7 @@ class TestContextCompiler:
         intents = ["explain", "debug", "modify", "review", "test", "trace", "impact", "architecture"]
         with indexer.session() as con:
             for intent in intents:
-                packet = get_context(con, repo, "AuthService", intent=intent)  # type: ignore[arg-type]
+                packet = get_context(con, repo, "AuthService", intent=intent)
                 assert packet.intent == intent
 
     def test_context_as_dict(self, indexed_repo: tuple[Path, Indexer]) -> None:

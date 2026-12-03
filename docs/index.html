@@ -801,6 +801,12 @@
             <button class="ide-tab-btn" onclick="switchEditorTab('context', this)">
               <span class="tab-badge-color json"></span>context_packet.json
             </button>
+            <button class="ide-tab-btn" onclick="switchEditorTab('impact', this)">
+              <span class="tab-badge-color rt"></span>pr_blast_radius.sh
+            </button>
+            <button class="ide-tab-btn" onclick="switchEditorTab('drift', this)">
+              <span class="tab-badge-color db"></span>api_drift.sh
+            </button>
           </div>
           <button class="ide-copy-btn" onclick="copyCurrentIdeCode(this)" title="Copy active code snippet">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -853,13 +859,30 @@
             <div class="code-row"><span class="code-ln">9</span><span>}</span></div>
           </div>
 
+          <!-- Tab 4: PR Blast Radius Sandbox -->
+          <div id="tab-impact" class="code-ide-pane">
+            <div class="code-row"><span class="code-ln">1</span><span>$ <span class="c-fn">codegraph</span> impact --symbol BillingService.charge</span></div>
+            <div class="code-row"><span class="code-ln">2</span><span><span class="c-out">Risk Tier: HIGH (Score: 78/100) | 4 impacted callers, 2 HTTP routes</span></span></div>
+            <div class="code-row"><span class="code-ln">3</span><span><span class="c-prop">  Routes:</span> POST /api/v1/checkout, POST /api/v1/webhooks/stripe</span></div>
+            <div class="code-row"><span class="code-ln">4</span><span><span class="c-prop">  DB Writers:</span> invoices (INSERT), payments (UPDATE)</span></div>
+            <div class="code-row"><span class="code-ln">5</span><span><span class="c-prop">  Run Tests:</span> pytest tests/test_billing.py -k "test_charge or test_webhook"</span></div>
+          </div>
+
+          <!-- Tab 5: API Drift Sandbox -->
+          <div id="tab-drift" class="code-ide-pane">
+            <div class="code-row"><span class="code-ln">1</span><span>$ <span class="c-fn">codegraph</span> api-drift --strict</span></div>
+            <div class="code-row"><span class="code-ln">2</span><span><span class="c-out">[MATCHED]</span> web/src/api/orders.ts:14 -> POST /api/v1/orders (FastAPI)</span></div>
+            <div class="code-row"><span class="code-ln">3</span><span><span class="c-badge-update">DRIFT</span> web/src/api/users.ts:42 -> PATCH /api/v1/users/{id}</span></div>
+            <div class="code-row"><span class="code-ln">4</span><span><span class="c-prop">  Mismatch:</span> Frontend expects `avatarUrl: string`, backend returns `avatar_url`</span></div>
+          </div>
+
         </div>
 
         <!-- Bottom Metric Strip -->
         <div class="code-ide-footer">
           <div class="footer-metric-pill"><span class="metric-val">18ms</span> Latency</div>
           <div class="footer-metric-pill"><span class="metric-val green">-94%</span> Agent Tokens</div>
-          <div class="footer-metric-pill"><span class="metric-val">82</span> MCP Tools</div>
+          <div class="footer-metric-pill"><span class="metric-val">97</span> MCP Tools</div>
           <div class="footer-metric-pill"><span class="metric-val blue">0%</span> Hallucinations</div>
         </div>
 

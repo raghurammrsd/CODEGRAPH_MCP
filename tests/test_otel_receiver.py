@@ -17,7 +17,7 @@ from codegraph.runtime.otel_receiver import run_otel_listener
 def _get_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
+        return int(s.getsockname()[1])
 
 
 @pytest.fixture
@@ -39,9 +39,9 @@ async def _run_otel_receiver_suite(otel_repo: Path) -> None:
     port = _get_free_port()
     indexer = Indexer(otel_repo)
 
-    received_batches: list[dict] = []
+    received_batches: list[dict[str, object]] = []
 
-    def on_batch(b: dict) -> None:
+    def on_batch(b: dict[str, object]) -> None:
         received_batches.append(b)
 
     receiver = await run_otel_listener(

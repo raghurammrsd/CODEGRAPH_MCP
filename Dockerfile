@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE LICENSE.md ./
 COPY src/ ./src/
 
 RUN pip install --no-cache-dir --upgrade pip build \
@@ -19,7 +19,7 @@ FROM python:3.12-slim-bookworm AS runner
 
 LABEL org.opencontainers.image.title="CodeGraph MCP" \
       org.opencontainers.image.description="Deterministic, local-first code graph engine and MCP server" \
-      org.opencontainers.image.version="3.0.1" \
+      org.opencontainers.image.version="3.0.3" \
       org.opencontainers.image.source="https://github.com/raghurammrsd/CODEGRAPH_MCP"
 
 WORKDIR /workspace
