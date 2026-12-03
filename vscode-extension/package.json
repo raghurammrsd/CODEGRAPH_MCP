@@ -3,7 +3,7 @@
   "displayName": "CodeGraph — Full-Stack Knowledge Graph & Intelligence",
   "description": "Deterministic AST repository intelligence, sub-15ms live watcher, route explorer, and PR blast radius engine for VS Code.",
   "version": "3.0.3",
-  "publisher": "codegraph",
+  "publisher": "SriRaghuram",
   "repository": {
     "type": "git",
     "url": "https://github.com/raghurammrsd/CODEGRAPH_MCP"

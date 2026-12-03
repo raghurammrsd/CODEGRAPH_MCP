@@ -39,3 +39,9 @@ dist/
 .venv/
 env/
 venv/
+
+# VS Code extension build artifacts
+vscode-extension/node_modules/
+vscode-extension/out/
+vscode-extension/*.vsix
+vscode-extension/package-lock.json
