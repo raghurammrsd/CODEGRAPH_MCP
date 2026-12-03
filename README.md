@@ -12,19 +12,20 @@
 <p align="center">
   <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP"><img src="https://img.shields.io/github/stars/raghurammrsd/CODEGRAPH_MCP?style=for-the-badge&logo=github&color=gold" alt="GitHub Stars" /></a>
   <a href="https://pypi.org/project/codegraph-engine/"><img src="https://img.shields.io/badge/pypi-v3.0.3-3776AB.svg?style=for-the-badge&logo=pypi" alt="PyPI: v3.0.3" /></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine"><img src="https://img.shields.io/badge/VS%20Code-v3.0.3-007ACC.svg?style=for-the-badge&logo=visualstudiocode" alt="VS Code Marketplace" /></a>
+  <a href="https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html"><img src="https://img.shields.io/badge/Sandbox-Interactive%20Demo-0ea5e9.svg?style=for-the-badge" alt="Interactive Sandbox" /></a>
   <a href="src/codegraph/mcp/server.py"><img src="https://img.shields.io/badge/MCP-97%20Verified%20Tools-2ea043.svg?style=for-the-badge" alt="MCP Tools: 97 verified" /></a>
   <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Passing%20(100%25)-brightgreen.svg?style=for-the-badge" alt="CI: 100% Passing" /></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/ruff-0%20errors-success.svg?style=for-the-badge" alt="Ruff: 0 errors" /></a>
-  <a href="src/codegraph/"><img src="https://img.shields.io/badge/mypy-strict-blue.svg?style=for-the-badge" alt="Mypy: strict" /></a>
 </p>
 
 <p align="center">
+  <a href="https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html"><strong>Live Interactive Sandbox</strong></a> &bull;
   <a href="https://raghurammrsd.github.io/CODEGRAPH_MCP/"><strong>Documentation Site</strong></a> &bull;
-  <a href="https://pypi.org/project/codegraph-engine/3.0.3/"><strong>PyPI Package (v3.0.3)</strong></a> &bull;
+  <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine"><strong>VS Code Extension</strong></a> &bull;
+  <a href="https://pypi.org/project/codegraph-engine/3.0.3/"><strong>PyPI (v3.0.3)</strong></a> &bull;
   <a href="#quick-start-under-60-seconds"><strong>Quick Start</strong></a> &bull;
   <a href="#benchmarks--measured-performance"><strong>Benchmarks</strong></a> &bull;
-  <a href="#licensing--pricing"><strong>Pricing & Free Tier</strong></a> &bull;
-  <a href="#three-pillars-of-codegraph-mcp"><strong>Core Pillars</strong></a> &bull;
+  <a href="#licensing--pricing"><strong>Pricing</strong></a> &bull;
   <a href="docs/agent-brain.md"><strong>97-Tool Reference</strong></a>
 </p>
 
@@ -73,11 +74,14 @@ When AI coding agents explore multi-file repositories using raw text search (`gr
 
 ### 1. Installation
 
-Install CodeGraph from PyPI, Homebrew, or Docker:
+Install CodeGraph from PyPI, VS Code Marketplace, Homebrew, or Docker:
 
 ```bash
 # PyPI (Recommended)
 pip install "codegraph-engine[mcp]"
+
+# VS Code Extension (Marketplace)
+code --install-extension SriRaghuram.codegraph-engine
 
 # Homebrew (macOS / Linux)
 brew install --formula Formula/codegraph.rb
@@ -86,7 +90,7 @@ brew install --formula Formula/codegraph.rb
 docker compose up -d
 ```
 
-VS Code users can also build/install the official extension from [`vscode-extension/`](vscode-extension/).
+Try the **[Interactive Sandbox Demo](https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html)** in your browser without installing anything.
 
 Verify your environment:
 

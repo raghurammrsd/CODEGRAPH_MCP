@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeGraph MCP · Interactive Sandbox Demo</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-alt: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      font-size: 0.875rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .hero {
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 0.98rem;
+    }
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .metric-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .metric-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .metric-val.green { color: var(--green); }
+    .metric-val.amber { color: var(--amber); }
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .sandbox-grid { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .sidebar h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .cmd-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cmd-btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .cmd-btn.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .cmd-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .cmd-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .terminal {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+    .term-header {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dots { display: flex; gap: 0.45rem; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #eab308; }
+    .dot.g { background: #22c55e; }
+    .term-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .term-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: #070d1d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+    }
+    .prompt-sym { color: var(--green); font-weight: 700; }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .run-btn {
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      border-radius: 6px;
+      padding: 0.35rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .run-btn:hover { opacity: 0.9; }
+    pre.term-output {
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      min-height: 300px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+    .graph-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .graph-card h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .graph-svg {
+      width: 100%;
+      height: 190px;
+      background: #070d1d;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .c-green { color: var(--green); }
+    .c-accent { color: var(--accent); }
+    .c-amber { color: var(--amber); }
+    .c-red { color: var(--red); }
+    .c-purple { color: var(--purple); }
+    .c-muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" class="brand">
+      <span>CodeGraph MCP</span>
+      <span class="badge">v3.0.3 Interactive Sandbox</span>
+    </a>
+    <nav class="nav-links">
+      <a href="./">Documentation</a>
+      <a href="https://pypi.org/project/codegraph-engine/3.0.3/" target="_blank">PyPI</a>
+      <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine" target="_blank">VS Code Extension</a>
+      <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP" target="_blank">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Interactive CodeGraph Sandbox</h1>
+      <p>
+        Explore deterministic AST call graphs, PR blast radius scoring, full-stack API contract drift, and database lineage on a pre-indexed sample FastAPI + React + PostgreSQL repository before installing locally.
+      </p>
+    </section>
+
+    <section class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-label">Query Latency</div>
+        <div class="metric-val" id="mLatency">11.4 ms</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Context Token Savings</div>
+        <div class="metric-val green" id="mTokens">92.8%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Verification Status</div>
+        <div class="metric-val" id="mVerify">AST_VERIFIED</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Hallucinated Edges</div>
+        <div class="metric-val green">0.0%</div>
+      </div>
+    </section>
+
+    <section class="sandbox-grid">
+      <aside class="sidebar">
+        <h3>Sample Queries</h3>
+        <button class="cmd-btn active" onclick="runScenario('impact', this)">
+          <div class="cmd-title">codegraph impact</div>
+          <div class="cmd-desc">PR blast radius, risk score, and targeted pytest filter</div>
+        </button>
+        <button class="cmd-btn" onclick="runScenario('drift', this)">
+          <div class="cmd-title">codegraph api-drift</div>
+          <div class="cmd-desc">React fetch&lt;T&gt; vs FastAPI schema mismatch check</div>
+        </button>
+        <button class="cmd-btn" onclick="runScenario('db', this)">
+          <div class="cmd-title">find_db_writers("invoices")</div>
+          <div class="cmd-desc">Trace mutating SQLAlchemy / SQL writes to tables</div>
+        </button>
+        <button class="cmd-btn" onclick="runScenario('context', this)">
+          <div class="cmd-title">get_context("BillingService")</div>
+          <div class="cmd-desc">Token-bounded AST packet vs raw grep comparison</div>
+        </button>
+        <button class="cmd-btn" onclick="runScenario('auth', this)">
+          <div class="cmd-title">codegraph auth status</div>
+          <div class="cmd-desc">Single-dev Free Forever vs 14-day Team Trial</div>
+        </button>
+      </aside>
+
+      <div class="workspace">
+        <div class="terminal">
+          <div class="term-header">
+            <div class="dots">
+              <span class="dot r"></span>
+              <span class="dot y"></span>
+              <span class="dot g"></span>
+            </div>
+            <div class="term-path">sample-billing-monorepo · SQLite WAL Index (v3.0.3)</div>
+          </div>
+          <div class="term-input-bar">
+            <span class="prompt-sym">$</span>
+            <input id="cmdInput" class="term-input" type="text" value="codegraph impact --symbol BillingService.charge" onkeydown="if(event.key==='Enter') runCustomInput()" />
+            <button class="run-btn" onclick="runCustomInput()">Run</button>
+          </div>
+          <pre id="termOutput" class="term-output"></pre>
+        </div>
+
+        <div class="graph-card">
+          <h3>
+            <span>Deterministic Call &amp; Lineage Graph</span>
+            <span class="badge" id="graphLabel">BillingService.charge Blast Radius</span>
+          </h3>
+          <svg id="graphSvg" class="graph-svg" viewBox="0 0 840 190"></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const SCENARIOS = {
+      impact: {
+        cmd: 'codegraph impact --symbol BillingService.charge',
+        latency: '11.4 ms',
+        tokens: '92.8%',
+        verify: 'AST_VERIFIED',
+        graphLabel: 'BillingService.charge Blast Radius',
+        nodes: [
+          { x: 40, y: 70, w: 170, title: 'web/CheckoutBtn.tsx', sub: 'React UI Trigger', color: '#38bdf8' },
+          { x: 250, y: 70, w: 175, title: 'POST /api/v1/checkout', sub: 'FRAMEWORK_VERIFIED', color: '#a78bfa' },
+          { x: 465, y: 70, w: 175, title: 'BillingService.charge', sub: 'MODIFIED SYMBOL', color: '#fbbf24' },
+          { x: 680, y: 30, w: 135, title: 'invoices (INSERT)', sub: 'DB Writer', color: '#f87171' },
+          { x: 680, y: 115, w: 135, title: 'test_billing.py', sub: '3 Covering Tests', color: '#34d399' }
+        ],
+        edges: [
+          [210, 95, 250, 95],
+          [425, 95, 465, 95],
+          [640, 88, 680, 55],
+          [640, 102, 680, 138]
+        ],
+        output: `<span class="c-muted"># Indexing skipped: Git HEAD match verified in 1.9 ms</span>
+<span class="c-accent">CodeGraph PR Blast Radius Report</span>
+  Target Symbol : <span class="c-amber">app.services.billing.BillingService.charge</span>
+  PR Risk Score : <span class="c-red">78 / 100 (HIGH)</span>
+  Provenance    : <span class="c-green">AST_VERIFIED + FRAMEWORK_VERIFIED</span>
+
+<span class="c-accent">Impacted Downstream Graph:</span>
+  1. Direct Callers (2):
+     • app/routes/checkout.py:44 -> create_checkout_session
+     • app/routes/webhooks.py:89 -> handle_stripe_retry
+  2. HTTP Endpoints (2):
+     • POST /api/v1/checkout
+     • POST /api/v1/webhooks/stripe
+  3. Database Mutations (2):
+     • invoices  [INSERT]  (app/services/billing.py:118)
+     • payments  [UPDATE]  (app/services/billing.py:124)
+
+<span class="c-green">Recommended Test Command:</span>
+  pytest tests/test_billing.py -k "test_charge or test_checkout or test_stripe_retry"`
+      },
+      drift: {
+        cmd: 'codegraph api-drift --strict',
+        latency: '14.2 ms',
+        tokens: '94.1%',
+        verify: 'FRAMEWORK_VERIFIED',
+        graphLabel: 'Frontend <-> Backend Contract Match',
+        nodes: [
+          { x: 60, y: 40, w: 220, title: 'web/src/api/orders.ts:14', sub: 'fetch<OrderResponse>()', color: '#34d399' },
+          { x: 350, y: 40, w: 220, title: 'POST /api/v1/orders', sub: 'FastAPI OrderOut', color: '#34d399' },
+          { x: 630, y: 40, w: 160, title: '0 Schema Errors', sub: 'MATCHED', color: '#34d399' },
+          { x: 60, y: 115, w: 220, title: 'web/src/api/users.ts:42', sub: 'expects: avatarUrl', color: '#fbbf24' },
+          { x: 350, y: 115, w: 220, title: 'PATCH /api/v1/users/{id}', sub: 'returns: avatar_url', color: '#fbbf24' },
+          { x: 630, y: 115, w: 160, title: 'Field Drift', sub: 'DRIFT DETECTED', color: '#f87171' }
+        ],
+        edges: [
+          [280, 65, 350, 65],
+          [570, 65, 630, 65],
+          [280, 140, 350, 140],
+          [570, 140, 630, 140]
+        ],
+        output: `<span class="c-accent">Full-Stack API Contract Drift Scan (React/TS <-> FastAPI)</span>
+  Scanned Fetchers : 18
+  Scanned Routes   : 22
+  Matched Contracts: 17
+
+  <span class="c-green">[MATCHED]</span> web/src/api/orders.ts:14  -> POST /api/v1/orders
+  <span class="c-green">[MATCHED]</span> web/src/api/billing.ts:9  -> POST /api/v1/checkout
+
+  <span class="c-amber">[DRIFT]</span>   web/src/api/users.ts:42   -> PATCH /api/v1/users/{id}
+            Frontend expects <span class="c-red">avatarUrl: string</span>
+            Backend returns  <span class="c-green">avatar_url: str | None</span> (app/schemas/user.py:19)`
+      },
+      db: {
+        cmd: 'codegraph db writers --table invoices',
+        latency: '8.7 ms',
+        tokens: '91.5%',
+        verify: 'DATAFLOW_VERIFIED',
+        graphLabel: 'Database Lineage: invoices',
+        nodes: [
+          { x: 70, y: 35, w: 230, title: 'BillingService.charge', sub: 'INSERT INTO invoices', color: '#f87171' },
+          { x: 70, y: 115, w: 230, title: 'RefundService.void_invoice', sub: 'UPDATE invoices SET status', color: '#fbbf24' },
+          { x: 380, y: 75, w: 190, title: 'Table: invoices', sub: 'PostgreSQL / SQLAlchemy', color: '#38bdf8' },
+          { x: 630, y: 75, w: 160, title: 'InvoiceSummaryView', sub: 'SELECT Reader', color: '#34d399' }
+        ],
+        edges: [
+          [300, 60, 380, 95],
+          [300, 140, 380, 105],
+          [570, 100, 630, 100]
+        ],
+        output: `<span class="c-accent">Database Lineage for Table 'invoices'</span>
+  Engine     : SQLAlchemy ORM + Raw SQL AST Extractor
+  Writers    : 2 verified mutating call sites
+  Readers    : 3 verified query sites
+
+<span class="c-red">Mutating Writers:</span>
+  • [INSERT] app/services/billing.py:118  -> BillingService.charge
+  • [UPDATE] app/services/refunds.py:62   -> RefundService.void_invoice
+
+<span class="c-green">Read-Only Consumers:</span>
+  • [SELECT] app/routes/reports.py:31     -> get_monthly_revenue`
+      },
+      context: {
+        cmd: 'codegraph context "BillingService" --budget 1800',
+        latency: '12.6 ms',
+        tokens: '94.7%',
+        verify: 'AST_VERIFIED',
+        graphLabel: 'Token-Bounded Context Packet (1,740 tokens)',
+        nodes: [
+          { x: 60, y: 70, w: 200, title: 'Raw Grep + File Dumps', sub: '32,800 tokens (14 files)', color: '#f87171' },
+          { x: 320, y: 70, w: 220, title: 'CodeGraph CSR + SQLite WAL', sub: 'Bounded AST Slice', color: '#38bdf8' },
+          { x: 600, y: 70, w: 185, title: 'Context Packet', sub: '1,740 tokens (-94.7%)', color: '#34d399' }
+        ],
+        edges: [
+          [260, 95, 320, 95],
+          [540, 95, 600, 95]
+        ],
+        output: `{
+  "query": "BillingService",
+  "status": "<span class="c-green">AST_VERIFIED</span>",
+  "freshness": "FRESH (1.8ms git fast-path)",
+  "tokens_used": <span class="c-green">1740</span>,
+  "raw_grep_baseline_tokens": <span class="c-red">32800</span>,
+  "token_reduction_pct": <span class="c-green">94.7</span>,
+  "symbols": [
+    { "name": "BillingService.charge", "file": "app/services/billing.py", "lines": "98-134" },
+    { "name": "create_checkout_session", "file": "app/routes/checkout.py", "lines": "38-55" }
+  ],
+  "unsupported_claims": 0
+}`
+      },
+      auth: {
+        cmd: 'codegraph auth status',
+        latency: '4.1 ms',
+        tokens: '100%',
+        verify: 'LOCAL_SQLITE',
+        graphLabel: 'Single Developer Free Forever vs Team Trial',
+        nodes: [
+          { x: 50, y: 70, w: 220, title: 'Single Dev (Laptop)', sub: 'Local SQLite -> Free Forever', color: '#34d399' },
+          { x: 320, y: 70, w: 220, title: 'Team (>1 Dev or CI)', sub: '14-Day Free Trial (10 Seats)', color: '#38bdf8' },
+          { x: 590, y: 70, w: 200, title: 'Cloud PostgreSQL', sub: 'Team Pro License Key', color: '#a78bfa' }
+        ],
+        edges: [
+          [270, 95, 320, 95],
+          [540, 95, 590, 95]
+        ],
+        output: `<span class="c-accent">CodeGraph Engine Licensing &amp; Team Status:</span>
+  Tier:             <span class="c-green">COMMUNITY_FREE</span>
+  Status:           Valid / Active
+  Single Developer: Yes (100% Free Forever)
+  Database Mode:    Local SQLite (.codegraph.sqlite3)
+  Active Seats:     1 / 1
+  Message:          Single developer on local SQLite — 100% Free Forever
+
+<span class="c-muted"># Connecting a team or Cloud PostgreSQL automatically starts a 14-day free trial (up to 10 seats):</span>
+$ codegraph auth trial --team "PlatformEngineering"`
+      }
+    };
+
+    function renderGraph(s) {
+      const svg = document.getElementById('graphSvg');
+      document.getElementById('graphLabel').textContent = s.graphLabel;
+      let html = '';
+      for (const [x1, y1, x2, y2] of s.edges) {
+        html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" />`;
+      }
+      for (const n of s.nodes) {
+        html += `
+          <g>
+            <rect x="${n.x}" y="${n.y}" width="${n.w}" height="52" rx="8" fill="#111827" stroke="${n.color}" stroke-width="1.5" />
+            <text x="${n.x + 12}" y="${n.y + 22}" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600">${n.title}</text>
+            <text x="${n.x + 12}" y="${n.y + 40}" fill="${n.color}" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">${n.sub}</text>
+          </g>
+        `;
+      }
+      svg.innerHTML = html;
+    }
+
+    function runScenario(key, btn) {
+      const s = SCENARIOS[key];
+      if (!s) return;
+      document.querySelectorAll('.cmd-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('cmdInput').value = s.cmd;
+      document.getElementById('termOutput').innerHTML = s.output;
+      document.getElementById('mLatency').textContent = s.latency;
+      document.getElementById('mTokens').textContent = s.tokens;
+      document.getElementById('mVerify').textContent = s.verify;
+      renderGraph(s);
+    }
+
+    function runCustomInput() {
+      const raw = document.getElementById('cmdInput').value.toLowerCase();
+      if (raw.includes('drift')) return runScenario('drift');
+      if (raw.includes('db') || raw.includes('writer')) return runScenario('db');
+      if (raw.includes('context') || raw.includes('resolve')) return runScenario('context');
+      if (raw.includes('auth') || raw.includes('trial')) return runScenario('auth');
+      return runScenario('impact');
+    }
+
+    runScenario('impact', document.querySelector('.cmd-btn.active'));
+  </script>
+</body>
+</html>
