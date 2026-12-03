@@ -1,6 +1,6 @@
 {
-  "name": "codegraph-mcp",
-  "displayName": "CodeGraph MCP — Deterministic Code Intelligence",
+  "name": "codegraph-engine",
+  "displayName": "CodeGraph Engine — Deterministic Code Intelligence",
   "description": "Deterministic AST repository intelligence, sub-15ms live watcher, route explorer, and PR blast radius engine for VS Code.",
   "version": "3.0.3",
   "publisher": "SriRaghuram",
