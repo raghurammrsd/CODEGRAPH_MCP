@@ -175,35 +175,36 @@
       .landing-hero-section { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
     }
 
-    .hero-badge-tag {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: #eff6ff; border: 1px solid #bfdbfe;
-      border-radius: 9999px; padding: 0.3rem 0.8rem; font-size: 0.78rem; font-family: var(--font-mono);
-      font-weight: 700; color: #1d4ed8; margin-bottom: 0.85rem;
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: #475569;
+      margin-bottom: 0.75rem;
     }
-    .dot-online { width: 7px; height: 7px; border-radius: 50%; background: #10b981; }
 
     .hero-headline-h1 {
-      font-size: clamp(2.1rem, 3.6vw, 3rem); font-weight: 800; line-height: 1.14;
-      letter-spacing: -0.04em; color: #000000; margin-bottom: 0.75rem;
-    }
-    .gradient-blue-span {
-      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(2.1rem, 3.6vw, 2.9rem); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.035em; color: #0f172a; margin-bottom: 0.85rem;
     }
 
     .hero-summary-p {
-      font-size: 1.02rem; color: var(--text-muted); line-height: 1.58;
-      max-width: 520px; margin-bottom: 1.1rem;
+      font-size: 1rem; color: #475569; line-height: 1.62;
+      max-width: 510px; margin-bottom: 1.35rem;
     }
-    .hero-summary-p strong { color: #000000; font-weight: 700; }
 
-    /* Interactive Hero Terminal Box (Elevated placement) */
-    .hero-term-box {
-      background: #090d16; border: 1px solid #1e293b; border-radius: 10px;
-      padding: 0.7rem 1.1rem; max-width: 520px; box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.05);
-      margin-bottom: 1.15rem;
+    /* Clean single-line install bar */
+    .hero-install-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 0.65rem 0.9rem; max-width: 460px; margin-bottom: 1.25rem;
+      font-family: var(--font-mono); font-size: 0.83rem; color: #0f172a;
     }
+    .btn-term-copy {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px;
+      padding: 0.25rem 0.5rem; cursor: pointer; color: #475569;
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn-term-copy:hover { border-color: #94a3b8; color: #0f172a; }
 
     .hero-cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
     .btn-cta-primary {
@@ -342,25 +343,20 @@
       display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem;
     }
     .landing-feature-card {
-      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.35rem 1.5rem; display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: inherit; transition: all 0.2s ease;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04); cursor: pointer;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 1.25rem 1.35rem; display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: inherit; transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
     }
     .landing-feature-card:hover {
-      border-color: #cbd5e1; transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      border-color: #94a3b8; background: #fafafa;
     }
-    .feat-card-left { display: flex; align-items: center; gap: 1.1rem; }
+    .feat-card-left { display: flex; align-items: center; gap: 1rem; }
     .feat-icon-box {
-      width: 44px; height: 44px; border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 8px;
+      background: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .feat-icon-box.rt { background: #dcfce7; color: #10b981; }
-    .feat-icon-box.db { background: #fef3c7; color: #f59e0b; }
-    .feat-icon-box.blue { background: #eff6ff; color: #2563eb; }
-    .feat-icon-box.indigo { background: #e0e7ff; color: #4f46e5; }
-    .feat-icon-box.rose { background: #ffe4e6; color: #e11d48; }
 
     .feat-card-texts h3 { font-size: 1.05rem; font-weight: 700; color: #000000; margin-bottom: 0.2rem; }
     .feat-card-texts p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.45; }
@@ -704,7 +700,7 @@
       <!-- Universal Search (Cmd K) -->
       <button class="search-trigger-btn" onclick="openSpotlightModal()" aria-label="Open documentation search">
         <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span class="search-label-text">Search documentation (14 core tools, CLI commands)...</span>
+        <span class="search-label-text">Search docs...</span>
         <kbd class="kbd-shortcut">Cmd K</kbd>
       </button>
     </div>
@@ -712,12 +708,10 @@
     <!-- Top Links & Actions -->
     <div class="header-right-cluster">
       <ul class="top-links-row">
-        <li><a href="sandbox.html" style="color:#2563eb;font-weight:700;">Interactive Sandbox</a></li>
-        <li><a href="#features">Features (25 Pillars)</a></li>
-        <li><a href="#next-steps">Documentation</a></li>
-        <li><a href="#tools-database">Core Tools (14)</a></li>
-        <li><a href="#cli-reference">CLI (42)</a></li>
+        <li><a href="#next-steps">Docs</a></li>
+        <li><a href="sandbox.html">Sandbox</a></li>
         <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#tools-database">Tools</a></li>
       </ul>
       <div class="header-sep-divider"></div>
       <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP" target="_blank" rel="noopener noreferrer" class="github-nav-btn" aria-label="GitHub Repository">
@@ -731,54 +725,28 @@
   <!-- Landing Page Hero -->
   <section class="landing-hero-section">
     <div>
-      <div class="hero-badge-tag">
-        <span class="dot-online"></span>
-        <span>v3.0.3 Production · MIT Open-Source Core · 14 Core MCP Tools · 14-Day Team Trial</span>
-      </div>
+      <div class="hero-eyebrow">MIT Open Source &middot; v3.0.3 &middot; Python 3.12+</div>
 
       <h1 class="hero-headline-h1">
-        The deterministic<br>
-        <span class="gradient-blue-span">code-intelligence</span> engine.
+        Deterministic code intelligence for AI coding agents.
       </h1>
 
       <p class="hero-summary-p">
-        CodeGraph MCP maps repository relationships with <strong>interactive Web visualizer</strong>, <strong>VS Code extension</strong>, <strong>Three Pillars</strong>, <strong>AI/ML PyTorch stack</strong>, and <strong>database lineage</strong>. AI coding agents resolve call hierarchies, mutating SQL queries, and pre-merge contract conflicts in <strong>&lt; 50ms</strong> without token waste.
+        Replace guesswork and full-file dumps with AST-verified call graphs, cross-stack API contract checks, and database lineage in under 15 ms.
       </p>
 
-      <!-- Tabbed Terminal Box (Elevated above fold for immediate visibility) -->
-      <div class="hero-term-box">
-        <div class="term-tab-strip">
-          <button class="term-tab-item active" onclick="setHeroTermCmd('pip install codegraph-engine[mcp]', this)">Install</button>
-          <button class="term-tab-item" onclick="setHeroTermCmd('codegraph ui', this)">Web Dashboard</button>
-          <button class="term-tab-item" onclick="setHeroTermCmd('codegraph watch .', this)">Live Watcher</button>
-          <button class="term-tab-item" onclick="setHeroTermCmd('codegraph impact --symbol main', this)">PR Blast Radius</button>
-          <button class="term-tab-item" onclick="setHeroTermCmd('codegraph auth status', this)">Licensing</button>
-          <button class="term-tab-item" onclick="setHeroTermCmd('from codegraph import get_context', this)">Python API</button>
-        </div>
-        <div class="term-code-line">
-          <span id="heroTermCmdText">$ pip install codegraph-engine[mcp]</span>
-          <button class="btn-term-copy" onclick="copyHeroTermCode()" title="Copy command">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-          </button>
-        </div>
+      <div class="hero-install-bar">
+        <span id="heroTermCmdText">$ pip install "codegraph-engine[mcp]"</span>
+        <button class="btn-term-copy" onclick="copyHeroTermCode()" title="Copy install command">Copy</button>
       </div>
 
       <div class="hero-cta-row">
         <a href="sandbox.html" class="btn-cta-primary">
-          <span>Try Interactive Sandbox</span>
+          <span>Interactive Sandbox</span>
           <span>&rarr;</span>
         </a>
-        <a href="#next-steps" class="btn-cta-secondary">Explore Documentation</a>
+        <a href="#next-steps" class="btn-cta-secondary">Read Documentation</a>
         <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine" target="_blank" class="btn-cta-secondary">VS Code Extension</a>
-      </div>
-
-      <div class="cap-pills-row">
-        <a href="#reading-graph-browser" class="cap-pill-btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;">&#10003; Web Dashboard (UI)</a>
-        <a href="#vscode-extension-guide" class="cap-pill-btn" style="background:#fdf4ff;color:#a21caf;border-color:#f5d0fe;">&#10003; VS Code Extension</a>
-        <a href="#git-intelligence-guide" class="cap-pill-btn" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;">&#10003; Git Intelligence</a>
-        <a href="#runtime-telemetry-concept" class="cap-pill-btn rt">&#10003; Runtime Telemetry</a>
-        <a href="#database-lineage-concept" class="cap-pill-btn db">&#9670; Database Lineage</a>
-        <a href="#tools-database" class="cap-pill-btn">14 Core Tools</a>
       </div>
     </div>
 
@@ -896,28 +864,28 @@
   <section class="landing-features-grid" id="features">
     
     <!-- Card 1: Runtime Evidence -->
-    <a href="#runtime-telemetry-concept" class="landing-feature-card" style="border-top: 3px solid #10b981;">
+    <a href="#runtime-telemetry-concept" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box rt">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         </div>
         <div class="feat-card-texts">
           <h3>Runtime evidence</h3>
-          <p>Reconcile static AST with live execution traces for verified context.</p>
+          <p>Reconcile static AST edges with live execution traces.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
     </a>
 
     <!-- Card 2: Database Intelligence -->
-    <a href="#database-lineage-concept" class="landing-feature-card" style="border-top: 3px solid #f59e0b;">
+    <a href="#database-lineage-concept" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box db">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
         </div>
         <div class="feat-card-texts">
-          <h3>Database intelligence</h3>
-          <p>Trace SQL/ORM to tables, columns, mutating queries, and data flows.</p>
+          <h3>Database lineage</h3>
+          <p>Trace SQL/ORM queries to tables, columns, and writers.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
@@ -926,12 +894,12 @@
     <!-- Card 3: Tree-sitter & AST -->
     <a href="#how-it-works" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box indigo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
         </div>
         <div class="feat-card-texts">
-          <h3>Tree-sitter &amp; AST parsing</h3>
-          <p>Deterministic parsing across Python, JavaScript, and TypeScript.</p>
+          <h3>Multi-language AST</h3>
+          <p>Python, TypeScript, Go, Rust, Java, C++, and Roblox Luau.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
@@ -940,12 +908,12 @@
     <!-- Card 4: 14 Core MCP Tools -->
     <a href="#tools-database" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box blue">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
         </div>
         <div class="feat-card-texts">
-          <h3>14 Core MCP tools (default)</h3>
-          <p>Expose the graph to Claude Code, Cursor, Codex, and Antigravity.</p>
+          <h3>14 core MCP tools</h3>
+          <p>Compact default profile for Claude Code, Cursor, and Codex.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
@@ -954,26 +922,26 @@
     <!-- Card 5: Framework-aware routes -->
     <a href="#framework-routes-guide" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box rose">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
         </div>
         <div class="feat-card-texts">
-          <h3>Framework-aware routes</h3>
-          <p>FastAPI, Flask, Django, and Express.js route discovery.</p>
+          <h3>Full-stack API bridge</h3>
+          <p>Match React/Next.js fetchers to FastAPI, Django, and Express.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
     </a>
 
     <!-- Card 6: Git Intelligence & Merge Conflicts -->
-    <a href="#git-intelligence-guide" class="landing-feature-card" style="border-top: 3px solid #10b981;">
+    <a href="#git-intelligence-guide" class="landing-feature-card">
       <div class="feat-card-left">
-        <div class="feat-icon-box" style="background:#ecfdf5;color:#10b981;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>
+        <div class="feat-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" y1="9" x2="6" y2="21"></line></svg>
         </div>
         <div class="feat-card-texts">
-          <h3>Git-Aware Intelligence &amp; Conflicts</h3>
-          <p>Structural AST diffs, visual impact trees, and pre-merge semantic contract conflicts.</p>
+          <h3>PR blast radius</h3>
+          <p>Structural AST diffs and pre-merge semantic conflict checks.</p>
         </div>
       </div>
       <div class="feat-arrow-circle">&rarr;</div>
@@ -981,16 +949,16 @@
 
   </section>
 
-  <!-- Real Terminal Demo & Marketing Showcase -->
-  <section style="max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem;">
-    <div style="background: #0f172a; border-radius: 12px; padding: 1rem; border: 1px solid #1e293b; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);">
-      <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; padding-left: 0.25rem;">
-        <span style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #ef4444;"></span>
-        <span style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #eab308;"></span>
-        <span style="display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #22c55e;"></span>
+  <!-- Terminal Demo Showcase -->
+  <section style="max-width: 1400px; margin: 0 auto 2rem; padding: 0 2.5rem;">
+    <div style="background: #090d16; border-radius: 10px; padding: 1rem; border: 1px solid #1e293b;">
+      <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; padding-left: 0.25rem;">
+        <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #475569;"></span>
+        <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #475569;"></span>
+        <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #475569;"></span>
       </div>
       <div style="text-align: center;">
-        <img src="assets/codegraph_agent_marketing_preview.gif" alt="CodeGraph Real Terminal AI Agent Execution" style="width: 100%; max-width: 1050px; border-radius: 6px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5); display: block; margin: 0 auto;" />
+        <img src="assets/codegraph_agent_marketing_preview.gif" alt="CodeGraph Real Terminal AI Agent Execution" style="width: 100%; max-width: 1050px; border-radius: 6px; display: block; margin: 0 auto;" />
       </div>
     </div>
   </section>
