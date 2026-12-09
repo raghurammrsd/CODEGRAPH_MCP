@@ -166,11 +166,12 @@
       header.book-nav-top { padding: 0 0.75rem; }
     }
 
-    /* Landing Section: Split Hero (Compact, desktop-balanced) */
+    /* Landing Section: Split Hero */
     .landing-hero-section {
-      max-width: 1400px; margin: 0 auto; padding: 2rem 2.5rem 1.75rem;
-      display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center;
+      max-width: 1280px; margin: 0 auto; padding: 3rem 2.5rem 2.25rem;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center;
     }
+    .landing-hero-section > div { min-width: 0; }
     @media (max-width: 1080px) {
       .landing-hero-section { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; }
     }
@@ -193,10 +194,11 @@
 
     /* Clean single-line install bar */
     .hero-install-bar {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
-      padding: 0.65rem 0.9rem; max-width: 460px; margin-bottom: 1.25rem;
-      font-family: var(--font-mono); font-size: 0.83rem; color: #0f172a;
+      padding: 0.65rem 0.9rem; max-width: 480px; margin-bottom: 1.25rem;
+      font-family: var(--font-mono); font-size: 0.82rem; color: #0f172a;
+      white-space: nowrap; overflow-x: auto;
     }
     .btn-term-copy {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px;
@@ -248,84 +250,54 @@
     }
     .btn-term-copy:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
 
-    /* Polished Code Editor Window (Right Column) */
+    /* Clean Documentation Code Panel (Right Column) */
     .code-ide-window {
-      background: #090d16; border: 1px solid #1e293b; border-radius: 12px;
-      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.15); overflow: hidden;
-      display: flex; flex-direction: column;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column; min-width: 0;
     }
     .code-ide-topbar {
-      background: #0d121f; border-bottom: 1px solid #1e293b;
-      padding: 0.55rem 0.95rem; display: flex; align-items: center; justify-content: space-between;
+      background: #ffffff; border-bottom: 1px solid #e2e8f0;
+      padding: 0.55rem 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
     }
-    .ide-dots-row { display: flex; gap: 6px; align-items: center; }
-    .ide-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .ide-dot.r { background: #ef4444; }
-    .ide-dot.y { background: #eab308; }
-    .ide-dot.g { background: #22c55e; }
-
-    .ide-tabs-strip { display: flex; gap: 0.35rem; align-items: center; }
+    .ide-tabs-strip { display: flex; gap: 0.25rem; align-items: center; overflow-x: auto; }
     .ide-tab-btn {
       background: transparent; border: 1px solid transparent; border-radius: 6px;
-      padding: 0.22rem 0.6rem; font-family: var(--font-mono); font-size: 0.74rem;
-      color: #94a3b8; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
-      transition: all 0.15s ease;
+      padding: 0.28rem 0.65rem; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      color: #64748b; cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
     }
-    .ide-tab-btn:hover { background: rgba(255, 255, 255, 0.05); color: #f8fafc; }
+    .ide-tab-btn:hover { color: #0f172a; background: #f1f5f9; }
     .ide-tab-btn.active {
-      background: #1e293b; color: #f8fafc; border-color: #334155; font-weight: 600;
+      background: #f1f5f9; color: #0f172a; border-color: #e2e8f0;
     }
-    .tab-badge-color { width: 6px; height: 6px; border-radius: 50%; }
-    .tab-badge-color.rt { background: #10b981; }
-    .tab-badge-color.db { background: #f59e0b; }
-    .tab-badge-color.json { background: #3b82f6; }
-
     .ide-copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 6px;
-      color: #94a3b8;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.22rem 0.65rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+      color: #475569; font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600;
+      padding: 0.24rem 0.6rem; display: inline-flex; align-items: center; gap: 0.35rem;
+      cursor: pointer; flex-shrink: 0; transition: all 0.15s ease;
     }
-    .ide-copy-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-    }
-    .ide-copy-btn.copied {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
+    .ide-copy-btn:hover { border-color: #94a3b8; color: #0f172a; }
+    .ide-copy-btn.copied { border-color: #059669; color: #059669; }
 
     .code-ide-content {
-      padding: 1.15rem 1.25rem; font-family: var(--font-mono); font-size: 0.8rem;
-      color: #f8fafc; line-height: 1.55; min-height: 290px; overflow-x: auto;
+      padding: 1.15rem 1.25rem; font-family: var(--font-mono); font-size: 0.79rem;
+      color: #0f172a; line-height: 1.6; min-height: 255px; overflow-x: auto;
     }
     .code-ide-pane { display: none; }
     .code-ide-pane.active { display: block; }
 
-    .code-row { display: flex; align-items: flex-start; gap: 1.15rem; white-space: pre; }
-    .code-ln { color: #475569; user-select: none; width: 1.35rem; text-align: right; flex-shrink: 0; font-size: 0.74rem; }
-    .c-kw { color: #c084fc; font-weight: 600; }
-    .c-fn { color: #60a5fa; }
-    .c-mod { color: #f8fafc; }
-    .c-str { color: #34d399; }
-    .c-cm { color: #64748b; font-style: italic; }
-    .c-var { color: #f1f5f9; }
-    .c-prop { color: #fbbf24; }
-    .c-out { color: #a5b4fc; }
-    .c-badge-insert { background: #065f46; color: #6ee7b7; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
-    .c-badge-update { background: #78350f; color: #fde68a; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
-    .c-badge-delete { background: #881337; color: #fecdd3; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
+    .code-row { display: flex; align-items: flex-start; gap: 1rem; white-space: pre; }
+    .code-ln { color: #94a3b8; user-select: none; width: 1.25rem; text-align: right; flex-shrink: 0; font-size: 0.74rem; }
+    .c-kw { color: #7c3aed; font-weight: 600; }
+    .c-fn { color: #2563eb; }
+    .c-mod { color: #0f172a; }
+    .c-str { color: #059669; }
+    .c-cm { color: #64748b; }
+    .c-var { color: #0f172a; }
+    .c-prop { color: #0f172a; font-weight: 600; }
+    .c-out { color: #334155; }
+    .c-badge-insert { background: #dcfce7; color: #166534; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
+    .c-badge-update { background: #fef3c7; color: #92400e; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
+    .c-badge-delete { background: #fee2e2; color: #991b1b; padding: 0.05rem 0.35rem; border-radius: 3px; font-size: 0.68rem; font-weight: 700; }
 
     .code-ide-footer {
       background: #0d121f; border-top: 1px solid #1e293b;
@@ -339,8 +311,8 @@
 
     /* 6 Feature Cards Grid */
     .landing-features-grid {
-      max-width: 1400px; margin: 0 auto; padding: 1.5rem 2.5rem 3.5rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem;
+      max-width: 1280px; margin: 0 auto; padding: 1rem 2.5rem 2.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1rem;
     }
     .landing-feature-card {
       background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px;
@@ -746,116 +718,51 @@
           <span>&rarr;</span>
         </a>
         <a href="#next-steps" class="btn-cta-secondary">Read Documentation</a>
-        <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine" target="_blank" class="btn-cta-secondary">VS Code Extension</a>
       </div>
     </div>
 
-    <!-- Right Column: Interactive Verified Code IDE Window -->
+    <!-- Right Column: Clean Quickstart & Output Panel -->
     <div>
       <div class="code-ide-window">
-        
-        <!-- Top Bar with Traffic Dots & Interactive File Tabs -->
         <div class="code-ide-topbar">
-          <div class="ide-dots-row">
-            <div class="ide-dot r"></div>
-            <div class="ide-dot y"></div>
-            <div class="ide-dot g"></div>
-          </div>
           <div class="ide-tabs-strip">
-            <button class="ide-tab-btn active" onclick="switchEditorTab('runtime', this)">
-              <span class="tab-badge-color rt"></span>runtime_telemetry.py
-            </button>
-            <button class="ide-tab-btn" onclick="switchEditorTab('database', this)">
-              <span class="tab-badge-color db"></span>database_lineage.sql
-            </button>
-            <button class="ide-tab-btn" onclick="switchEditorTab('context', this)">
-              <span class="tab-badge-color json"></span>context_packet.json
-            </button>
-            <button class="ide-tab-btn" onclick="switchEditorTab('impact', this)">
-              <span class="tab-badge-color rt"></span>pr_blast_radius.sh
-            </button>
-            <button class="ide-tab-btn" onclick="switchEditorTab('drift', this)">
-              <span class="tab-badge-color db"></span>api_drift.sh
-            </button>
+            <button class="ide-tab-btn active" onclick="switchEditorTab('mcp', this)">MCP Config</button>
+            <button class="ide-tab-btn" onclick="switchEditorTab('impact', this)">PR Impact</button>
+            <button class="ide-tab-btn" onclick="switchEditorTab('drift', this)">API Drift</button>
           </div>
-          <button class="ide-copy-btn" onclick="copyCurrentIdeCode(this)" title="Copy active code snippet">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <button class="ide-copy-btn" onclick="copyCurrentIdeCode(this)" title="Copy snippet">
             <span class="copy-text">Copy</span>
           </button>
         </div>
 
-        <!-- Code Content Area -->
         <div class="code-ide-content">
-          
-          <!-- Tab 1: Runtime Telemetry -->
-          <div id="tab-runtime" class="code-ide-pane active">
-            <div class="code-row"><span class="code-ln">1</span><span><span class="c-kw">from</span> <span class="c-mod">codegraph</span> <span class="c-kw">import</span> <span class="c-fn">reconcile_static_runtime</span></span></div>
-            <div class="code-row"><span class="code-ln">2</span><span></span></div>
-            <div class="code-row"><span class="code-ln">3</span><span><span class="c-cm"># Reconcile static AST edges against live recorded traces</span></span></div>
-            <div class="code-row"><span class="code-ln">4</span><span><span class="c-var">report</span> = <span class="c-fn">reconcile_static_runtime</span>(</span></div>
-            <div class="code-row"><span class="code-ln">5</span><span>    <span class="c-prop">route</span>=<span class="c-str">&quot;/api/v1/scan-bill&quot;</span>,</span></div>
-            <div class="code-row"><span class="code-ln">6</span><span>    <span class="c-prop">table</span>=<span class="c-str">&quot;bills&quot;</span></span></div>
-            <div class="code-row"><span class="code-ln">7</span><span>)</span></div>
-            <div class="code-row"><span class="code-ln">8</span><span></span></div>
-            <div class="code-row"><span class="code-ln">9</span><span><span class="c-cm"># Verified execution context returned in &lt; 25ms:</span></span></div>
-            <div class="code-row"><span class="code-ln">10</span><span><span class="c-kw">assert</span> <span class="c-var">report</span>.<span class="c-prop">status</span> == <span class="c-str">&quot;RECONCILED&quot;</span></span></div>
-            <div class="code-row"><span class="code-ln">11</span><span><span class="c-out">&gt;&gt;&gt; [scan_bill_handler &rarr; BillService.process (RUNTIME_OBSERVED)]</span></span></div>
-            <div class="code-row"><span class="code-ln">12</span><span><span class="c-out">&gt;&gt;&gt; [BillService.process &rarr; bills table (DATAFLOW_VERIFIED)]</span></span></div>
-          </div>
-
-          <!-- Tab 2: Database Lineage -->
-          <div id="tab-database" class="code-ide-pane">
-            <div class="code-row"><span class="code-ln">1</span><span><span class="c-cm">-- Trace all mutating callers writing to SQL tables</span></span></div>
-            <div class="code-row"><span class="code-ln">2</span><span><span class="c-kw">SELECT</span> * <span class="c-kw">FROM</span> <span class="c-fn">find_db_writers</span>(<span class="c-str">'users'</span>);</span></div>
-            <div class="code-row"><span class="code-ln">3</span><span></span></div>
-            <div class="code-row"><span class="code-ln">4</span><span><span class="c-cm">-- Verified Mutating Callers (INSERT / UPDATE / DELETE):</span></span></div>
-            <div class="code-row"><span class="code-ln">5</span><span><span class="c-out">&bull; AuthService.register_user (app/auth.py:42)</span> <span class="c-badge-insert">INSERT</span></span></div>
-            <div class="code-row"><span class="code-ln">6</span><span><span class="c-out">&bull; BillingService.charge_card (app/billing.py:91)</span> <span class="c-badge-update">UPDATE</span></span></div>
-            <div class="code-row"><span class="code-ln">7</span><span><span class="c-out">&bull; AdminService.delete_user (app/admin.py:114)</span> <span class="c-badge-delete">DELETE</span></span></div>
-            <div class="code-row"><span class="code-ln">8</span><span></span></div>
-            <div class="code-row"><span class="code-ln">9</span><span><span class="c-cm">-- Column lineage traced to SQLite foreign keys &amp; models</span></span></div>
-          </div>
-
-          <!-- Tab 3: Context Packet -->
-          <div id="tab-context" class="code-ide-pane">
-            <div class="code-row"><span class="code-ln">1</span><span>{</span></div>
-            <div class="code-row"><span class="code-ln">2</span><span>  <span class="c-prop">&quot;query&quot;</span>: <span class="c-str">&quot;Trace scan_bill and database writes&quot;</span>,</span></div>
-            <div class="code-row"><span class="code-ln">3</span><span>  <span class="c-prop">&quot;status&quot;</span>: <span class="c-str">&quot;AST_VERIFIED&quot;</span>,</span></div>
-            <div class="code-row"><span class="code-ln">4</span><span>  <span class="c-prop">&quot;freshness&quot;</span>: <span class="c-str">&quot;FRESH (Git HEAD match in 2ms)&quot;</span>,</span></div>
-            <div class="code-row"><span class="code-ln">5</span><span>  <span class="c-prop">&quot;telemetry&quot;</span>: <span class="c-str">&quot;OBSERVED (pytest live traces)&quot;</span>,</span></div>
-            <div class="code-row"><span class="code-ln">6</span><span>  <span class="c-prop">&quot;database_impact&quot;</span>: { <span class="c-prop">&quot;writers&quot;</span>: 3, <span class="c-prop">&quot;table&quot;</span>: <span class="c-str">&quot;bills&quot;</span> },</span></div>
-            <div class="code-row"><span class="code-ln">7</span><span>  <span class="c-prop">&quot;context_reduction_pct&quot;</span>: <span class="c-prop">94.2</span>,</span></div>
-            <div class="code-row"><span class="code-ln">8</span><span>  <span class="c-prop">&quot;latency_ms&quot;</span>: <span class="c-prop">18.4</span></span></div>
+          <div id="tab-mcp" class="code-ide-pane active">
+            <div class="code-row"><span class="code-ln">1</span><span><span class="c-cm">// claude_desktop_config.json or Cursor MCP</span></span></div>
+            <div class="code-row"><span class="code-ln">2</span><span>{</span></div>
+            <div class="code-row"><span class="code-ln">3</span><span>  <span class="c-prop">"mcpServers"</span>: {</span></div>
+            <div class="code-row"><span class="code-ln">4</span><span>    <span class="c-prop">"codegraph"</span>: {</span></div>
+            <div class="code-row"><span class="code-ln">5</span><span>      <span class="c-prop">"command"</span>: <span class="c-str">"codegraph"</span>,</span></div>
+            <div class="code-row"><span class="code-ln">6</span><span>      <span class="c-prop">"args"</span>: [<span class="c-str">"mcp"</span>, <span class="c-str">"serve"</span>]</span></div>
+            <div class="code-row"><span class="code-ln">7</span><span>    }</span></div>
+            <div class="code-row"><span class="code-ln">8</span><span>  }</span></div>
             <div class="code-row"><span class="code-ln">9</span><span>}</span></div>
           </div>
 
-          <!-- Tab 4: PR Blast Radius Sandbox -->
           <div id="tab-impact" class="code-ide-pane">
             <div class="code-row"><span class="code-ln">1</span><span>$ <span class="c-fn">codegraph</span> impact --symbol BillingService.charge</span></div>
-            <div class="code-row"><span class="code-ln">2</span><span><span class="c-out">Risk Tier: HIGH (Score: 78/100) | 4 impacted callers, 2 HTTP routes</span></span></div>
-            <div class="code-row"><span class="code-ln">3</span><span><span class="c-prop">  Routes:</span> POST /api/v1/checkout, POST /api/v1/webhooks/stripe</span></div>
+            <div class="code-row"><span class="code-ln">2</span><span><span class="c-out">Risk Tier: HIGH (78/100) | 4 callers, 2 routes</span></span></div>
+            <div class="code-row"><span class="code-ln">3</span><span><span class="c-prop">  Routes:</span> POST /api/v1/checkout, /webhooks/stripe</span></div>
             <div class="code-row"><span class="code-ln">4</span><span><span class="c-prop">  DB Writers:</span> invoices (INSERT), payments (UPDATE)</span></div>
-            <div class="code-row"><span class="code-ln">5</span><span><span class="c-prop">  Run Tests:</span> pytest tests/test_billing.py -k "test_charge or test_webhook"</span></div>
+            <div class="code-row"><span class="code-ln">5</span><span><span class="c-prop">  Tests:</span> pytest tests/test_billing.py -k "charge"</span></div>
           </div>
 
-          <!-- Tab 5: API Drift Sandbox -->
           <div id="tab-drift" class="code-ide-pane">
             <div class="code-row"><span class="code-ln">1</span><span>$ <span class="c-fn">codegraph</span> api-drift --strict</span></div>
-            <div class="code-row"><span class="code-ln">2</span><span><span class="c-out">[MATCHED]</span> web/src/api/orders.ts:14 -> POST /api/v1/orders (FastAPI)</span></div>
-            <div class="code-row"><span class="code-ln">3</span><span><span class="c-badge-update">DRIFT</span> web/src/api/users.ts:42 -> PATCH /api/v1/users/{id}</span></div>
-            <div class="code-row"><span class="code-ln">4</span><span><span class="c-prop">  Mismatch:</span> Frontend expects `avatarUrl: string`, backend returns `avatar_url`</span></div>
+            <div class="code-row"><span class="code-ln">2</span><span><span class="c-str">[MATCHED]</span> web/api/orders.ts:14 -> POST /api/v1/orders</span></div>
+            <div class="code-row"><span class="code-ln">3</span><span><span class="c-badge-update">DRIFT</span> web/api/users.ts:42 -> PATCH /api/v1/users/{id}</span></div>
+            <div class="code-row"><span class="code-ln">4</span><span><span class="c-prop">  Mismatch:</span> frontend `avatarUrl` vs backend `avatar_url`</span></div>
           </div>
-
         </div>
-
-        <!-- Bottom Metric Strip -->
-        <div class="code-ide-footer">
-          <div class="footer-metric-pill"><span class="metric-val">18ms</span> Latency</div>
-          <div class="footer-metric-pill"><span class="metric-val green">-94%</span> Agent Tokens</div>
-          <div class="footer-metric-pill"><span class="metric-val">14</span> Core Tools</div>
-          <div class="footer-metric-pill"><span class="metric-val blue">0%</span> Hallucinations</div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -950,7 +857,7 @@
   </section>
 
   <!-- Terminal Demo Showcase -->
-  <section style="max-width: 1400px; margin: 0 auto 2rem; padding: 0 2.5rem;">
+  <section style="max-width: 1280px; margin: 0 auto 2.5rem; padding: 0 2.5rem;">
     <div style="background: #090d16; border-radius: 10px; padding: 1rem; border: 1px solid #1e293b;">
       <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; padding-left: 0.25rem;">
         <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #475569;"></span>
