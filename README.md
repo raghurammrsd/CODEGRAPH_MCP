@@ -11,10 +11,11 @@
 
 <p align="center">
   <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP"><img src="https://img.shields.io/github/stars/raghurammrsd/CODEGRAPH_MCP?style=for-the-badge&logo=github&color=gold" alt="GitHub Stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="License: MIT" /></a>
   <a href="https://pypi.org/project/codegraph-engine/"><img src="https://img.shields.io/badge/pypi-v3.0.3-3776AB.svg?style=for-the-badge&logo=pypi" alt="PyPI: v3.0.3" /></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine"><img src="https://img.shields.io/badge/VS%20Code-v3.0.3-007ACC.svg?style=for-the-badge&logo=visualstudiocode" alt="VS Code Marketplace" /></a>
   <a href="https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html"><img src="https://img.shields.io/badge/Sandbox-Interactive%20Demo-0ea5e9.svg?style=for-the-badge" alt="Interactive Sandbox" /></a>
-  <a href="src/codegraph/mcp/server.py"><img src="https://img.shields.io/badge/MCP-97%20Verified%20Tools-2ea043.svg?style=for-the-badge" alt="MCP Tools: 97 verified" /></a>
+  <a href="src/codegraph/mcp/server.py"><img src="https://img.shields.io/badge/MCP-14%20Core%20Tools-2ea043.svg?style=for-the-badge" alt="MCP Tools: 14 Core Tools" /></a>
   <a href="https://github.com/raghurammrsd/CODEGRAPH_MCP/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-Passing%20(100%25)-brightgreen.svg?style=for-the-badge" alt="CI: 100% Passing" /></a>
 </p>
 
@@ -25,8 +26,8 @@
   <a href="https://pypi.org/project/codegraph-engine/3.0.3/"><strong>PyPI (v3.0.3)</strong></a> &bull;
   <a href="#quick-start-under-60-seconds"><strong>Quick Start</strong></a> &bull;
   <a href="#benchmarks--measured-performance"><strong>Benchmarks</strong></a> &bull;
-  <a href="#licensing--pricing"><strong>Pricing</strong></a> &bull;
-  <a href="docs/agent-brain.md"><strong>97-Tool Reference</strong></a>
+  <a href="#14-core-mcp-tools-default"><strong>Core Tools</strong></a> &bull;
+  <a href="#licensing--pricing"><strong>Pricing</strong></a>
 </p>
 
 ---
@@ -162,7 +163,7 @@ CodeGraph MCP operates on a developer-first commercial licensing model:
 
 | Tier | Best For | Price | Core Inclusions |
 | :--- | :--- | :--- | :--- |
-| **Community Free** | **Single Developer on Local Laptop** | **100% Free Forever** | Unlimited AST queries, local SQLite (`.codegraph.sqlite3`), 97 FastMCP tools, Web UI, live watcher. |
+| **Community Free (MIT)** | **Single Developer on Local Laptop** | **100% Free Forever (MIT)** | Unlimited AST queries, local SQLite (`.codegraph.sqlite3`), 14 Core MCP tools (zero context bloat), Web UI, live watcher. |
 | **Team Trial** | **Teams & Shared Databases** | **Free for 14 Days** | Up to 10 team seats, PostgreSQL cloud DB support, team CI/CD integration, full commercial feature access. |
 | **Team Pro** | **Production Teams & Enterprises** | Contact / Stripe | Cryptographic offline-first licenses, priority support, unlimited seats, custom database integrations. |
 
@@ -238,16 +239,31 @@ Full support for `.lua`, `.luau`, and `roblox-ts`:
 
 ---
 
+## 14 Core MCP Tools (Default)
+
+By default, `codegraph mcp serve` exposes **14 high-signal tools** (`--profile agent`) to keep your LLM's tool schema compact and fast (pass `--profile full` for all specialized tools):
+
+| Category | Tools | Purpose |
+| :--- | :--- | :--- |
+| **Discovery** | `find_symbol`, `search_code`, `find_references`, `find_callers`, `find_callees` | Locate symbols, exact text hits, references, and verified caller/callee chains. |
+| **Routes & Tests** | `find_routes`, `find_tests` | Map HTTP/API endpoints and find covering test suites. |
+| **Inspection** | `get_symbol`, `get_file`, `get_context`, `get_architecture` | Return bounded, token-budgeted source slices and architecture maps. |
+| **Impact & Tracing** | `get_git_impact`, `trace_path`, `trace_flow` | Compute PR blast radius from git diffs and trace multi-hop execution paths. |
+
+---
+
 ## Documentation & Links
 
+- **Live Sandbox**: [https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html](https://raghurammrsd.github.io/CODEGRAPH_MCP/sandbox.html)
 - **Documentation**: [https://raghurammrsd.github.io/CODEGRAPH_MCP/](https://raghurammrsd.github.io/CODEGRAPH_MCP/)
 - **PyPI Package**: [https://pypi.org/project/codegraph-engine/](https://pypi.org/project/codegraph-engine/)
+- **VS Code Extension**: [https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine](https://marketplace.visualstudio.com/items?itemName=SriRaghuram.codegraph-engine)
 - **GitHub Repository**: [https://github.com/raghurammrsd/CODEGRAPH_MCP](https://github.com/raghurammrsd/CODEGRAPH_MCP)
-- **FastMCP 97-Tool Specification**: [docs/agent-brain.md](docs/agent-brain.md)
+- **Full Tool Reference**: [docs/agent-brain.md](docs/agent-brain.md)
 - **Report an Issue**: [https://github.com/raghurammrsd/CODEGRAPH_MCP/issues](https://github.com/raghurammrsd/CODEGRAPH_MCP/issues)
 
 ---
 
 ## License
 
-Source-available evaluation with a **Free-Forever Community Tier for single developers on local machines**. Commercial team collaboration and cloud database instances require a Team Trial or paid subscription. See [LICENSE.md](LICENSE.md) for details.
+Licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
